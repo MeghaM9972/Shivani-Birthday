@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Shivani ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: radial-gradient(circle at top, #fde2e4, #f8cdda);
+    overflow-x: hidden;
+    color: #4a2f2f;
+}
+
+/* Floating lights */
+.light {
+    position: fixed;
+    width: 6px;
+    height: 6px;
+    background: rgba(255,255,255,0.8);
+    border-radius: 50%;
+    animation: float 14s linear infinite;
+}
+@keyframes float {
+    from { transform: translateY(110vh); }
+    to { transform: translateY(-10vh); }
+}
+
+/* LOCK SCREEN */
+#lockScreen {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(135deg, #fde2e4, #fadadd);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    z-index: 10;
+    transition: opacity 2s ease;
+}
+#lockScreen h1 {
+    color: #7b2c3b;
+    font-weight: 500;
+}
+#lockScreen p {
+    color: #6b4a4a;
+    max-width: 300px;
+}
+#pwd {
+    padding: 12px 22px;
+    border-radius: 30px;
+    border: none;
+    outline: none;
+    text-align: center;
+    font-size: 1em;
+}
+#unlockBtn {
+    margin-top: 15px;
+    padding: 12px 32px;
+    border-radius: 30px;
+    border: none;
+    background: #7b2c3b;
+    color: white;
+    cursor: pointer;
+}
+
+/* MAIN CONTENT */
+#mainContent {
+    display: none;
+    text-align: center;
+    animation: fadeIn 3s ease;
+}
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+header {
+    padding: 90px 20px 60px;
+}
+header h1 {
+    color: #7b2c3b;
+    font-size: 2.8em;
+}
+.sub {
+    color: #6b4a4a;
+    font-weight: 300;
+    margin-top: 8px;
+}
+
+.quote {
+    font-style: italic;
+    max-width: 820px;
+    margin: 35px auto;
+    font-size: 1.4em;
+}
+
+/* Life Counter */
+#lifeCounter {
+    margin-top: 25px;
+    font-size: 1.15em;
+}
+#lifeCounter span {
+    font-weight: 600;
+    color: #7b2c3b;
+}
+
+/* Music buttons */
+.music-controls {
+    margin-top: 30px;
+}
+.music-controls button {
+    padding: 14px 30px;
+    border-radius: 30px;
+    border: none;
+    background: #7b2c3b;
+    color: white;
+    cursor: pointer;
+    margin: 5px;
+}
+
+/* Proposal dropdown */
+#proposal {
+    display: none;
+    margin-top: 15px;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+    font-style: italic;
+    line-height: 1.8;
+    background: #fde2e4;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+
+/* Gallery */
+.gallery {
+    background: white;
+    padding: 55px 25px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+.gallery img {
+    width: 100%;
+    border-radius: 16px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+}
+
+/* Letter */
+.message {
+    padding: 80px 25px;
+    max-width: 900px;
+    margin: auto;
+    font-size: 1.3em;
+    line-height: 1.9;
+}
+.message span {
+    display: block;
+    opacity: 0;
+    animation: reveal 1s forwards;
+}
+@keyframes reveal {
+    to { opacity: 1; }
+}
+
+/* Final */
+.final {
+    padding: 90px 20px;
+    font-size: 1.5em;
+    font-weight: 500;
+    color: #7b2c3b;
+}
+
+/* Midnight Effect */
+#midnightMessage {
+    display:none;
+    position:fixed; top:0; left:0; width:100%; height:100%;
+    background: rgba(255,240,245,0.8); z-index:20;
+    display:flex; justify-content:center; align-items:center;
+    font-size:3em; color:#d43f5e; text-align:center;
+    font-weight:600; opacity:0; transition: opacity 2s;
+}
+#midnightSparkles {
+    display:none; position:fixed; top:0; left:0; width:100%; height:100%;
+    pointer-events:none; z-index:15;
+}
+
+audio { display: none; }
+</style>
+</head>
+
+<body>
+
+<!-- Floating lights -->
+<script>
+for(let i=0;i<30;i++){
+    const l=document.createElement("div");
+    l.className="light";
+    l.style.left=Math.random()*100+"vw";
+    l.style.animationDelay=Math.random()*12+"s";
+    document.body.appendChild(l);
+}
+</script>
+
+<!-- LOCK SCREEN -->
+<div id="lockScreen">
+    <h1>Only for you ❤️</h1>
+    <p>The password is something that already belongs to us</p>
+    <input type="password" id="pwd" placeholder="Enter here">
+    <button id="unlockBtn" onclick="unlock()">Open</button>
+</div>
+
+<!-- MAIN CONTENT -->
+<div id="mainContent">
+
+<audio id="music" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<header>
+    <h1>Happy Birthday, Shivani ❤️</h1>
+    <div class="sub">Some people make days special. You make life special.</div>
+
+    <div class="quote">
+        “You didn’t enter my life loudly.  
+        You entered it quietly — and changed everything.”
+    </div>
+
+    <div id="lifeCounter"></div>
+
+    <div class="music-controls">
+        <button onclick="playMusic()">🎶 Play</button>
+        <button onclick="pauseMusic()">⏸ Pause</button>
+    </div>
+
+    <!-- Proposal Dropdown -->
+    <div style="margin-top:20px;">
+        <button class="music-controls" onclick="toggleProposal()">💌 Open My Proposal</button>
+        <div id="proposal">
+            Shivani, my love,<br><br>
+            From the moment we met, I knew life would be better with you.  
+            I want to spend every tomorrow with you, laugh with you, cry with you, and make every memory beautiful.  
+            Will you be my partner, my love, my forever? ❤️
+        </div>
+    </div>
+</header>
+
+<section class="gallery">
+    <img src="images/photo1.jpg">
+    <img src="images/photo2.jpg">
+    <img src="images/photo3.jpg">
+    <img src="images/photo4.jpg">
+    <img src="images/photo5.jpg">
+    <img src="images/photo6.jpg">
+    <img src="images/photo7.jpg">
+    <img src="images/photo8.jpg">
+</section>
+
+<section class="message" id="letter"></section>
+
+<div class="final">
+    “Wherever life takes us next —  
+    I’m glad it takes me there with you.”
+</div>
+
+</div>
+
+<!-- Midnight Message & Sparkles -->
+<div id="midnightMessage">🎉 Happy Birthday Shivani! 🎉</div>
+<div id="midnightSparkles"></div>
+
+<script>
+/* PASSWORD */
+const correctPassword = "usforever";
+function unlock(){
+    if(document.getElementById("pwd").value === correctPassword){
+        lockScreen.style.opacity = 0;
+        setTimeout(()=>{
+            lockScreen.style.display="none";
+            mainContent.style.display="block";
+            revealLetter();
+        },2000);
+    }
+}
+
+/* MUSIC */
+function playMusic(){ music.volume=0.35; music.play(); }
+function pauseMusic(){ music.pause(); }
+
+/* LIFE COUNTER */
+const birthDate = new Date("2003-12-31T10:52:00");
+function updateLife(){
+    let diff = Math.floor((new Date() - birthDate)/1000);
+    const y = Math.floor(diff/(365.25*24*3600));
+    diff -= y*365.25*24*3600;
+    const d = Math.floor(diff/(24*3600));
+    diff -= d*24*3600;
+    const h = Math.floor(diff/3600);
+    diff -= h*3600;
+    const m = Math.floor(diff/60);
+    const s = diff%60;
+    lifeCounter.innerHTML = `
+        The world has been warmer for<br>
+        <span>${y}</span> years,
+        <span>${d}</span> days,
+        <span>${h}</span> hours,
+        <span>${m}</span> minutes,
+        <span>${s}</span> seconds<br>
+        because you exist.
+    `;
+}
+setInterval(updateLife,1000); updateLife();
+
+/* LETTER */
+const lines=[
+"Shivani,",
+"This isn’t just your birthday.",
+"It’s a quiet celebration of your presence.",
+"You bring calm where there was noise.",
+"You bring meaning where there was routine.",
+"With you, life feels steadier. Kinder. Real.",
+"This page may close someday,",
+"But my choice of you never will."
+];
+function revealLetter(){
+    const el=document.getElementById("letter");
+    lines.forEach((line,i)=>{
+        const span=document.createElement("span");
+        span.style.animationDelay=`${i*1.4}s`;
+        span.textContent=line;
+        el.appendChild(span);
+    });
+}
+
+/* Proposal Dropdown */
+function toggleProposal(){
+    const el=document.getElementById("proposal");
+    if(el.style.display==="none"){ el.style.display="block"; el.scrollIntoView({behavior:"smooth"});}
+    else{ el.style.display="none";}
+}
+
+/* MIDNIGHT EFFECT */
+function triggerMidnightEffect(){
+    const now = new Date();
+    if(now.getDate()===31 && now.getMonth()===11 && now.getHours()===0 && now.getMinutes()===0 && now.getSeconds()===0){
+        showMidnightEffect();
+    }
+}
+function showMidnightEffect(){
+    const msg=document.getElementById("midnightMessage");
+    msg.style.display="flex";
+    setTimeout(()=>{ msg.style.opacity=1; },100);
+
+    const sparklesContainer=document.getElementById("midnightSparkles");
+    sparklesContainer.style.display="block";
+    for(let i=0;i<50;i++){
+        const s=document.createElement("div");
+        s.style.position="absolute";
+        s.style.width="6px"; s.style.height="6px";
+        s.style.background="rgba(255,192,203,0.9)";
+        s.style.borderRadius="50%";
+        s.style.left=Math.random()*100+"vw";
+        s.style.top=Math.random()*100+"vh";
+        s.style.opacity=Math.random();
+        s.style.animation=`sparkleFall ${3+Math.random()*2}s linear infinite`;
+        sparklesContainer.appendChild(s);
+    }
+    const style=document.createElement('style');
+    style.innerHTML=`@keyframes sparkleFall {
+        0% { transform: translateY(0) rotate(0deg); opacity:1; }
+        100% { transform: translateY(100vh) rotate(360deg); opacity:0; }
+    }`;
+    document.head.appendChild(style);
+}
+setInterval(triggerMidnightEffect,1000);
+</script>
+
+</body>
+</html>
